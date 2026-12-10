@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="GramGifts SDK for TypeScript" width="840">
+  <img src="https://i.ibb.co/by0V6nQ/ts-banner.png" alt="GramGifts SDK for TypeScript" width="840">
 </p>
 
 <h1 align="center">GramGifts SDK for TypeScript</h1>
@@ -7,7 +7,7 @@
 <p align="center">
   <img alt="SDK version 1.0.0" src="https://img.shields.io/badge/SDK-1.0.0-3178C6">
   <img alt="Node.js 22.12+" src="https://img.shields.io/badge/Node.js-22.12%2B-3C873A?logo=nodedotjs">
-  <img alt="@gramgifts/sdk" src="https://img.shields.io/badge/npm-%40gramgifts%2Fsdk-CB3837?logo=npm">
+  <a href="https://www.npmjs.com/package/@gramgifts/sdk"><img alt="@gramgifts/sdk" src="https://img.shields.io/badge/npm-%40gramgifts%2Fsdk-CB3837?logo=npm"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-2D8A59"></a>
 </p>
 
