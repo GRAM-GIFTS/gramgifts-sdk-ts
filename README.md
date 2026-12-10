@@ -5,7 +5,7 @@
 <h1 align="center">GramGifts SDK for TypeScript</h1>
 
 <p align="center">
-  <img alt="SDK version 1.0.0" src="https://img.shields.io/badge/SDK-1.0.0-3178C6">
+  <img alt="SDK version 1.0.1" src="https://img.shields.io/badge/SDK-1.0.1-3178C6">
   <img alt="Node.js 22.12+" src="https://img.shields.io/badge/Node.js-22.12%2B-3C873A?logo=nodedotjs">
   <a href="https://www.npmjs.com/package/@gramgifts/sdk"><img alt="@gramgifts/sdk" src="https://img.shields.io/badge/npm-%40gramgifts%2Fsdk-CB3837?logo=npm"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-2D8A59"></a>
