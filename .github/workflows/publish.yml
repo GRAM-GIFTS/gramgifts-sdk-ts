@@ -1,0 +1,70 @@
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event.created && !github.event.deleted
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify the release tag
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const { name, version } = require('./package.json');
+          if (name !== '@gramgifts/sdk' || process.env.TAG_NAME !== `v${version}`) {
+            console.error(`Tag ${process.env.TAG_NAME} does not match @gramgifts/sdk version ${version}.`);
+            process.exitCode = 1;
+          }
+          NODE
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - name: Pack the tested SDK
+        run: |
+          mkdir -p release
+          npm pack --ignore-scripts --pack-destination release
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: npm-release
+          path: release/*.tgz
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org/
+          package-manager-cache: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: npm-release
+          path: release
+      - name: Publish to npmjs.com
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: npm publish "./release/gramgifts-sdk-${TAG_NAME#v}.tgz" --access public --ignore-scripts --registry=https://registry.npmjs.org/
