@@ -1,0 +1,55 @@
+{
+  "name": "@gramgifts/sdk",
+  "version": "1.0.0",
+  "description": "Official TypeScript and Node.js SDK for the GramGifts API v1.",
+  "license": "MIT",
+  "type": "module",
+  "author": { "name": "GramGifts", "url": "https://gramgifts.org" },
+  "homepage": "https://github.com/GRAM-GIFTS/gramgifts-sdk-ts#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/GRAM-GIFTS/gramgifts-sdk-ts.git" },
+  "bugs": { "url": "https://github.com/GRAM-GIFTS/gramgifts-sdk-ts/issues" },
+  "keywords": [
+    "gramgifts",
+    "telegram",
+    "gifts",
+    "api",
+    "sdk",
+    "collectibles",
+    "market-data",
+    "ton",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "default": "./dist/testing.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "assets/banner.png"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test",
+    "prepack": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
